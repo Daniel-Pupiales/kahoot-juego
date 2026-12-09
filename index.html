@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Súper Kahoot! Escudo Digital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Variables y tipografía general */
+    :root {
+      --font-display: 'Fredoka', 'Comic Sans MS', sans-serif;
+      --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #31087b 0%, #5b21b6 42%, #0284c7 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .font-kahoot {
+      font-family: var(--font-display);
+    }
+
+    /* Fondo de escudos de ciberseguridad con movimiento continuo automático */
+    .shield-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .floating-shield {
+      position: absolute;
+      opacity: 0.17;
+      animation: shieldOrbitFloat var(--dur, 14s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes shieldOrbitFloat {
+      0% { transform: translate(0px, 0px) rotate(-14deg) scale(0.95); }
+      33% { transform: translate(26px, -22px) rotate(14deg) scale(1.08); }
+      66% { transform: translate(-22px, 18px) rotate(-8deg) scale(1.0); }
+      100% { transform: translate(0px, 0px) rotate(-14deg) scale(0.95); }
+    }
+
+    /* Animaciones continuas para escudos, personajes e insignias */
+    .anim-shield-guardian {
+      display: inline-flex;
+      animation: guardianShieldAnim 2.9s ease-in-out infinite;
+    }
+
+    @keyframes guardianShieldAnim {
+      0%, 100% { transform: translateY(0px) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-8px) rotate(8deg) scale(1.1); }
+    }
+
+    .anim-float-y {
+      animation: floatYAnim 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatYAnim {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .anim-spin-slow {
+      animation: spinSlowAnim 14s linear infinite;
+    }
+
+    @keyframes spinSlowAnim {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Botones clásicos estilo Kahoot (Rojo, Azul, Amarillo, Verde) */
+    .kahoot-btn {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px 22px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.9vw, 1.45rem);
+      font-weight: 600;
+      line-height: 1.25;
+      cursor: pointer;
+      min-height: 106px;
+      user-select: none;
+      transition: transform 0.14s ease, filter 0.18s ease, opacity 0.25s ease;
+    }
+
+    .kahoot-btn:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.015);
+      filter: brightness(1.07);
+    }
+
+    .kahoot-btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .kahoot-btn:disabled {
+      cursor: default;
+    }
+
+    .btn-red {
+      background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%);
+      box-shadow: 0 8px 0 #9f1239, 0 14px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 8px 0 #1e40af, 0 14px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+      color: #1e1b4b;
+      box-shadow: 0 8px 0 #a16207, 0 14px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      box-shadow: 0 8px 0 #166534, 0 14px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .kahoot-shape-box {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: shapeBeat 2.3s ease-in-out infinite;
+    }
+
+    @keyframes shapeBeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .btn-dimmed {
+      opacity: 0.35;
+      filter: grayscale(0.35);
+    }
+
+    .btn-winner-highlight {
+      outline: 5px solid #fef08a;
+      transform: scale(1.025) !important;
+      opacity: 1 !important;
+      filter: none !important;
+    }
+
+    /* Animaciones del podio final */
+    .podium-step-1 { animation: podiumRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both; }
+    .podium-step-2 { animation: podiumRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .podium-step-3 { animation: podiumRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both; }
+
+    @keyframes podiumRise {
+      0% { opacity: 0; transform: translateY(42px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Escudos animados de fondo -->
+  <div class="shield-bg-layer" id="shield-bg-layer" aria-hidden="true"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Barra superior -->
+  <header class="relative z-20 mx-auto max-w-6xl px-4 pt-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-3xl border-2 border-white/25 bg-slate-950/65 px-5 py-3 backdrop-blur-md shadow-xl">
+      <div class="flex items-center gap-3">
+        <span class="anim-shield-guardian" id="top-bar-shield"></span>
+        <div>
+          <span class="font-kahoot text-lg sm:text-xl font-bold text-amber-300">
+            ¡Súper Kahoot! Escudo Digital
+          </span>
+          <p class="text-xs font-bold text-sky-200 hidden sm:block">
+            Para niños y jóvenes de hasta 15 años • 12 retos fáciles
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div id="hud-q-badge" class="hidden rounded-2xl bg-indigo-900/90 border border-sky-300/40 px-3.5 py-1.5 font-kahoot text-sm font-bold text-sky-200">
+          Reto <span id="hud-q-current">1</span>/12
+        </div>
+        <div id="hud-pts-badge" class="hidden rounded-2xl bg-amber-400/20 border border-amber-300/50 px-3.5 py-1.5 font-kahoot text-sm font-bold text-amber-300">
+          ⭐ <span id="hud-pts-val">0</span> pts
+        </div>
+        <button
+          type="button"
+          id="btn-sound"
+          onclick="toggleSound()"
+          class="rounded-2xl border-2 border-white/25 bg-white/10 px-3.5 py-1.5 font-kahoot text-sm font-bold text-white hover:bg-white/20 transition cursor-pointer"
+          aria-pressed="true"
+        >
+          🔊 Sonido: ON
+        </button>
+        <button
+          type="button"
+          onclick="goToLobby()"
+          class="rounded-2xl border-2 border-rose-300/40 bg-rose-500/20 px-3.5 py-1.5 font-kahoot text-sm font-bold text-rose-100 hover:bg-rose-500/35 transition cursor-pointer"
+        >
+          🏠 Inicio
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenedor de pantallas -->
+  <main class="relative z-10 mx-auto max-w-6xl px-4 py-6">
+
+    <!-- ==================== PANTALLA 1: INICIO / LOBBY ==================== -->
+    <section id="screen-lobby" class="space-y-6">
+      <div class="relative overflow-hidden rounded-[2.2rem] border-4 border-amber-300/85 bg-white/12 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
+        <div class="anim-shield-guardian absolute top-4 right-5 hidden md:inline-flex" id="lobby-shield-badge"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 rounded-full bg-amber-300 text-slate-950 px-4 py-1.5 font-kahoot text-sm font-bold shadow">
+              <span>🛡️</span> HASTA 15 AÑOS • FÁCIL, RÁPIDO Y DIVERTIDO
+            </div>
+
+            <h1 class="font-kahoot text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white drop-shadow">
+              ¡Súper Kahoot!<br />
+              <span class="text-amber-300">Escudo Digital</span>
+            </h1>
+
+            <p class="text-base sm:text-lg font-bold text-sky-100 leading-relaxed">
+              Juega y aprende cómo cuidar tus claves, tu ubicación, tus chats, tus juegos y tus fotos en internet con retos claros del día a día.
+            </p>
+
+            <!-- Selección de tiempo por pregunta -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="font-kahoot text-sm font-bold text-amber-200 mr-1">⏱️ Tiempo:</span>
+              <button type="button" data-secs="25" onclick="setTimerSeconds(25, this)" class="time-btn rounded-xl border-2 border-amber-300 bg-amber-400 text-slate-950 px-3.5 py-1.5 font-kahoot text-sm font-bold cursor-pointer">
+                Tranquilo (25s)
+              </button>
+              <button type="button" data-secs="18" onclick="setTimerSeconds(18, this)" class="time-btn rounded-xl border-2 border-white/30 bg-white/10 text-white px-3.5 py-1.5 font-kahoot text-sm font-bold hover:bg-white/20 cursor-pointer">
+                Normal (18s)
+              </button>
+              <button type="button" data-secs="12" onclick="setTimerSeconds(12, this)" class="time-btn rounded-xl border-2 border-white/30 bg-white/10 text-white px-3.5 py-1.5 font-kahoot text-sm font-bold hover:bg-white/20 cursor-pointer">
+                Rápido (12s)
+              </button>
+            </div>
+          </div>
+
+          <!-- Escudo central animado -->
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72">
+              <div class="anim-spin-slow absolute inset-2 rounded-full border-4 border-dashed border-amber-300/65"></div>
+              <svg class="anim-float-y relative z-10 w-52 h-52 sm:w-60 sm:h-60" viewBox="0 0 240 240">
+                <defs>
+                  <linearGradient id="superShieldGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="50%" stop-color="#22c55e" />
+                    <stop offset="100%" stop-color="#facc15" />
+                  </linearGradient>
+                </defs>
+                <path d="M120 20 L38 54 V122 C38 178 72 214 120 228 C168 214 202 178 202 122 V54 L120 20 Z"
+                      fill="url(#superShieldGrad)" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" />
+                <circle cx="96" cy="108" r="13" fill="#0f172a" />
+                <circle cx="144" cy="108" r="13" fill="#0f172a" />
+                <circle cx="100" cy="104" r="4.5" fill="#ffffff" />
+                <circle cx="148" cy="104" r="4.5" fill="#ffffff" />
+                <path d="M92 142 Q120 166 148 142" stroke="#0f172a" stroke-width="7" fill="none" stroke-linecap="round" />
+                <path d="M104 182 L115 193 L138 170" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jugadores / Equipos y Botón de Inicio -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 rounded-3xl border-2 border-white/25 bg-slate-950/60 p-6 backdrop-blur-md shadow-xl space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-kahoot text-2xl font-bold text-amber-300">
+              🎮 Jugadores o Equipos
+            </h2>
+            <span class="anim-shield-guardian mini-card-shield"></span>
+          </div>
+
+          <p class="text-sm font-bold text-sky-100">
+            Juega solo o añade nombres y equipos para jugar en casa o en el salón de clases.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              type="text"
+              id="new-player-input"
+              maxlength="22"
+              placeholder="Escribe un nombre o equipo (ej. Mateo, Equipo Alfa)..."
+              onkeydown="if(event.key==='Enter'){ addPlayer(); }"
+              class="flex-1 rounded-2xl border-2 border-sky-300/60 bg-white/95 px-4 py-3 font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-400"
+            />
+            <button
+              type="button"
+              onclick="addPlayer()"
+              class="rounded-2xl bg-sky-400 hover:bg-sky-300 px-5 py-3 font-kahoot text-base font-bold text-slate-950 shadow-[0_5px_0_#0369a1] active:translate-y-1 transition cursor-pointer"
+            >
+              ➕ Añadir
+            </button>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-sky-200 mb-2">
+              <span>Lista (<span id="player-count">2</span>)</span>
+              <button type="button" onclick="resetPlayers()" class="text-amber-300 hover:underline cursor-pointer">
+                Restaurar ejemplos
+              </button>
+            </div>
+            <div id="player-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 border border-white/20 p-3.5">
+            <label for="turn-select" class="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-1.5">
+              ¿Quién empieza sumando puntos?
+            </label>
+            <select
+              id="turn-select"
+              onchange="selectActivePlayer(this.value)"
+              class="w-full rounded-xl border-2 border-amber-300/60 bg-slate-900 px-3.5 py-2 font-kahoot text-base font-bold text-white focus:outline-none"
+            ></select>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 rounded-3xl border-2 border-emerald-300/50 bg-emerald-950/50 p-6 backdrop-blur-md shadow-xl flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-kahoot text-2xl font-bold text-emerald-300">
+                ⚡ ¡A Sumar Puntos!
+              </h2>
+              <span class="anim-shield-guardian mini-card-shield"></span>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base font-bold text-emerald-50">
+              <li class="flex items-start gap-2.5">
+                <span class="text-lg">🎯</span>
+                <span><strong>Acierto:</strong> Gana puntos por cada respuesta correcta.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-lg">⚡</span>
+                <span><strong>Rapidez:</strong> Responde rápido para ganar puntos extra.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-lg">🔥</span>
+                <span><strong>Racha:</strong> Acertar seguido te da bonus extra.</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            onclick="startQuiz()"
+            class="w-full rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 px-6 py-4 font-kahoot text-2xl font-bold text-slate-950 shadow-[0_7px_0_#047857] hover:brightness-105 active:translate-y-1 transition cursor-pointer"
+          >
+            🚀 ¡EMPEZAR A JUGAR!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: PREGUNTA ==================== -->
+    <section id="screen-question" class="hidden space-y-5">
+      <div class="relative rounded-[2rem] border-4 border-white/30 bg-white text-slate-900 p-5 sm:p-7 shadow-2xl">
+        <div class="anim-shield-guardian absolute top-4 right-5 hidden sm:inline-flex" id="question-shield-badge"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pr-0 sm:pr-12">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-category-pill" class="rounded-full bg-violet-100 border-2 border-violet-400 px-3.5 py-1 font-kahoot text-xs sm:text-sm font-bold text-violet-800">
+              🛡️ Tema
+            </span>
+            <span id="q-player-pill" class="rounded-full bg-amber-100 border-2 border-amber-400 px-3.5 py-1 font-kahoot text-xs sm:text-sm font-bold text-amber-900">
+              🎮 Turno
+            </span>
+            <span id="q-streak-pill" class="rounded-full bg-emerald-100 border-2 border-emerald-400 px-3.5 py-1 font-kahoot text-xs sm:text-sm font-bold text-emerald-900">
+              🔥 Racha: 0
+            </span>
+          </div>
+
+          <div class="relative w-14 h-14 flex items-center justify-center">
+            <svg class="w-14 h-14 -rotate-90" viewBox="0 0 60 60">
+              <circle cx="30" cy="30" r="25" stroke="#e2e8f0" stroke-width="6" fill="none" />
+              <circle
+                id="timer-ring"
+                cx="30"
+                cy="30"
+                r="25"
+                stroke="#22c55e"
+                stroke-width="6"
+                fill="none"
+                stroke-linecap="round"
+                stroke-dasharray="157.08"
+                stroke-dashoffset="0"
+              />
+            </svg>
+            <span id="timer-sec-label" class="absolute font-kahoot text-lg font-bold text-slate-900">25</span>
+          </div>
+        </div>
+
+        <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden mb-5">
+          <div id="timer-bar" class="h-full w-full bg-emerald-500 transition-[width] duration-100 ease-linear"></div>
+        </div>
+
+        <h2 id="q-title" class="font-kahoot text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 leading-snug">
+          Pregunta
+        </h2>
+      </div>
+
+      <div id="q-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: EXPLICACIÓN CORTA Y MARCADOR ==================== -->
+    <section id="screen-reveal" class="hidden space-y-6">
+      <div id="reveal-card" class="relative rounded-[2rem] border-4 p-6 sm:p-7 shadow-2xl backdrop-blur-md">
+        <div class="anim-shield-guardian absolute top-4 right-5 hidden sm:inline-flex" id="reveal-shield-badge"></div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div id="reveal-tag" class="inline-flex items-center gap-2 rounded-full px-4 py-1 font-kahoot text-sm font-bold bg-white/20 text-white">
+              ✅ ¡Muy bien!
+            </div>
+            <h2 id="reveal-answer-text" class="font-kahoot text-2xl sm:text-3xl font-bold text-white">
+              Respuesta correcta
+            </h2>
+            <p id="reveal-tip-text" class="text-base sm:text-lg font-bold text-white/95 leading-relaxed">
+              Explicación corta y sencilla.
+            </p>
+          </div>
+
+          <div class="shrink-0 rounded-2xl bg-slate-950/45 border-2 border-white/30 px-5 py-4 text-center">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-200">Puntos</div>
+            <div id="reveal-pts" class="font-kahoot text-3xl sm:text-4xl font-bold text-amber-300">+0</div>
+            <div id="reveal-bonus-sub" class="text-xs font-bold text-sky-200 mt-0.5">Rapidez + Racha</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-3xl border-2 border-white/25 bg-slate-950/65 p-6 backdrop-blur-md shadow-xl space-y-4">
+        <h3 class="font-kahoot text-2xl font-bold text-amber-300">
+          🏆 Tabla de Puntos
+        </h3>
+        <div id="live-scoreboard" class="space-y-2.5"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button
+          type="button"
+          id="btn-next"
+          onclick="nextStep()"
+          class="rounded-2xl bg-gradient-to-r from-amber-300 to-emerald-300 px-8 py-4 font-kahoot text-xl sm:text-2xl font-bold text-slate-950 shadow-[0_6px_0_#047857] hover:brightness-105 active:translate-y-1 transition cursor-pointer"
+        >
+          Siguiente ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 4: PODIO FINAL ==================== -->
+    <section id="screen-podium" class="hidden space-y-6">
+      <div class="rounded-[2.2rem] border-4 border-amber-300 bg-white/12 p-6 sm:p-8 backdrop-blur-md text-center shadow-2xl space-y-3">
+        <div class="anim-shield-guardian inline-flex" id="podium-shield-badge"></div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-amber-300 text-slate-950 px-4 py-1 font-kahoot text-sm font-bold">
+          🎉 ¡TERMINASTE EL SÚPER KAHOOT!
+        </div>
+        <h1 class="font-kahoot text-3xl sm:text-5xl font-bold text-white">
+          ¡Podio Escudo Digital!
+        </h1>
+        <p class="text-base sm:text-lg font-bold text-sky-100 max-w-2xl mx-auto">
+          ¡Genial trabajo! Ya sabes cómo cuidar tus cuentas, tu privacidad y tus amigos en internet.
+        </p>
+      </div>
+
+      <div id="podium-columns" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end pt-2"></div>
+
+      <div class="rounded-3xl border-2 border-white/25 bg-slate-950/65 p-6 backdrop-blur-md shadow-xl space-y-3">
+        <h3 class="font-kahoot text-xl font-bold text-amber-300">📋 Resultados Finales</h3>
+        <div id="final-list" class="space-y-2"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <button
+          type="button"
+          onclick="startQuiz()"
+          class="rounded-2xl bg-emerald-400 hover:bg-emerald-300 px-7 py-3.5 font-kahoot text-xl font-bold text-slate-950 shadow-[0_6px_0_#047857] transition cursor-pointer"
+        >
+          🔄 Jugar de Nuevo
+        </button>
+        <button
+          type="button"
+          onclick="goToLobby()"
+          class="rounded-2xl bg-sky-400 hover:bg-sky-300 px-7 py-3.5 font-kahoot text-xl font-bold text-slate-950 shadow-[0_6px_0_#0369a1] transition cursor-pointer"
+        >
+          👥 Cambiar Jugadores
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       1. 12 PREGUNTAS SENCILLAS Y CERCANAS PARA NIÑOS Y JÓVENES HASTA 15 AÑOS
+    ===================================================================== */
+    const QUESTIONS = [
+      {
+        category: "Claves Seguras",
+        question: "¿Cuál es una clave más segura para tu juego o red social?",
+        options: [
+          "123456",
+          "MiGatoSalta#2026!",
+          "Tu cumpleaños",
+          "abcd1234"
+        ],
+        correctIndex: 1,
+        tip: "Una frase larga con letras, números y un símbolo es mucho más difícil de adivinar."
+      },
+      {
+        category: "Doble Paso",
+        question: "¿Qué es activar el 'doble paso' en tu cuenta?",
+        options: [
+          "Tener dos cuentas iguales",
+          "Usar tu clave y un código extra (como al celular)",
+          "Dar tu clave a un amigo",
+          "No poner clave"
+        ],
+        correctIndex: 1,
+        tip: "Es como un candado extra: aunque alguien sepa tu clave, le falta el código."
+      },
+      {
+        category: "Ubicación y Datos",
+        question: "¿Qué conviene cuidar al subir una foto o video?",
+        options: [
+          "Apagar ubicación y no mostrar tu colegio ni dirección",
+          "Poner tu dirección exacta",
+          "Mostrar el nombre de tu escuela",
+          "Publicar tu teléfono"
+        ],
+        correctIndex: 0,
+        tip: "Guardar tu ubicación, escuela y datos privados te cuida en la vida real."
+      },
+      {
+        category: "Extraños en Chats",
+        question: "Alguien que solo conoces en un juego te pide fotos y te dice 'es secreto'. ¿Qué haces?",
+        options: [
+          "Se las mando rápido",
+          "Le digo dónde vivo",
+          "No mando nada y aviso a un adulto de confianza",
+          "Le doy mi cuenta"
+        ],
+        correctIndex: 2,
+        tip: "Nunca mandes fotos a desconocidos ni guardes secretos raros; pide ayuda a un adulto."
+      },
+      {
+        category: "Mensajes Feos",
+        question: "Alguien te molesta o te manda mensajes feos en un chat. ¿Qué es lo mejor?",
+        options: [
+          "Pelear en el chat",
+          "No responder, guardar captura, bloquear y avisar",
+          "Quedarte callado y aguantar",
+          "Darle tu clave"
+        ],
+        correctIndex: 1,
+        tip: "No contestar les quita gracia; guardar prueba, bloquear y avisar es lo más seguro."
+      },
+      {
+        category: "Regalos Falsos",
+        question: "Ves un mensaje: '¡Monedas o skins gratis hoy! Entra ya'. ¿Qué suele ser?",
+        options: [
+          "Un regalo seguro",
+          "Una trampa para robar tu cuenta",
+          "Una mejora de batería",
+          "Un mensaje de tu profe"
+        ],
+        correctIndex: 1,
+        tip: "Si promete cosas gratis con mucha prisa, desconfía: suele ser trampa."
+      },
+      {
+        category: "Cargadores y Wi-Fi",
+        question: "Estás en la calle o en un mall. ¿Qué es más seguro?",
+        options: [
+          "Usar tu cargador y no meter claves en Wi-Fi abierta",
+          "Conectar a cualquier USB raro de la calle",
+          "Entrar a tus cuentas en Wi-Fi sin clave",
+          "Dejar el celu sin bloqueo"
+        ],
+        correctIndex: 0,
+        tip: "Usa tu propio cargador y evita meter claves en redes Wi-Fi abiertas."
+      },
+      {
+        category: "Juegos o Mods Piratas",
+        question: "¿Qué riesgo tiene bajar un juego pirata o un 'truco' gratis de internet?",
+        options: [
+          "Ninguno, siempre es seguro",
+          "Puede meter un virus que robe tus cuentas",
+          "Hace que el internet vaya más rápido",
+          "Sube tu puntaje solo"
+        ],
+        correctIndex: 1,
+        tip: "Los archivos piratas o trucos dudosos pueden traer virus que roban cuentas."
+      },
+      {
+        category: "Hacerse Pasar por Ti",
+        question: "¿Qué pasa si alguien usa tu foto o nombre para crear una cuenta falsa?",
+        options: [
+          "Es hacerse pasar por ti y hay que avisar y reportar",
+          "No pasa nada en absoluto",
+          "Es una actualización normal",
+          "Significa que ganaste un premio"
+        ],
+        correctIndex: 0,
+        tip: "Si alguien se hace pasar por ti, avisa a un adulto para reportar la cuenta."
+      },
+      {
+        category: "Chats 'Anónimos'",
+        question: "En una app de mensajes 'anónimos', ¿es cierto que nunca queda rastro?",
+        options: [
+          "Sí, es invisible para todos",
+          "No, la app guarda datos del equipo y puede filtrarse",
+          "Solo pasa los lunes",
+          "Solo si usas emojis"
+        ],
+        correctIndex: 1,
+        tip: "Lo 'anónimo' en internet no es 100% secreto; escribe solo cosas sanas."
+      },
+      {
+        category: "Hablar con la IA",
+        question: "Si chateas con una inteligencia artificial, ¿qué debes evitar contarle?",
+        options: [
+          "Tus gustos de música o juegos",
+          "Tu dirección, teléfono, colegio o datos privados",
+          "Ideas para una tarea",
+          "Preguntas de ciencias"
+        ],
+        correctIndex: 1,
+        tip: "La IA es un programa, no un amigo; no le des datos personales."
+      },
+      {
+        category: "Huella y Regla de Oro",
+        question: "¿Cuál es la Regla de Oro antes de subir algo a internet?",
+        options: [
+          "Subirlo rápido sin pensar",
+          "No publicar lo que no dirías con tu nombre frente a tu familia",
+          "Borrarlo después de un año",
+          "Compartirlo con extraños"
+        ],
+        correctIndex: 1,
+        tip: "Lo que subes deja huella: ¡piensa antes de publicar y sé un gran escudo digital!"
+      }
+    ];
+
+    /* =====================================================================
+       2. ESTADO DEL JUEGO Y JUGADORES
+    ===================================================================== */
+    const EMOJIS = ["🦸‍♂️", "🦸‍♀️", "🦊", "🐼", "🦄", "🤖", "🐯", "🐲"];
+    const BUTTON_THEMES = [
+      { cls: "btn-red", shape: "triangle", colorName: "Rojo" },
+      { cls: "btn-blue", shape: "diamond", colorName: "Azul" },
+      { cls: "btn-yellow", shape: "circle", colorName: "Amarillo" },
+      { cls: "btn-green", shape: "square", colorName: "Verde" }
+    ];
+
+    let players = [
+      { id: "p1", name: "Jugador 1", emoji: "🦸‍♂️", score: 0, streak: 0 },
+      { id: "p2", name: "Equipo Escudo", emoji: "🦊", score: 0, streak: 0 }
+    ];
+    let activePlayerId = "p1";
+    let timerSeconds = 25;
+
+    let currentIndex = 0;
+    let remainingSec = 25;
+    let timerId = null;
+    let startTimeMs = 0;
+    let hasAnswered = false;
+    let soundOn = true;
+    let audioCtx = null;
+
+    /* =====================================================================
+       3. ESCUDOS ANIMADOS EN MOVIMIENTO CONTINUO
+    ===================================================================== */
+    function buildShieldSvg(size = 42, fill = "#38bdf8", stroke = "#ffffff", check = "#0f172a") {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 4 L9 10 V22 C9 33 15.5 40 24 44 C32.5 40 39 33 39 22 V10 L24 4 Z"
+                fill="${fill}" stroke="${stroke}" stroke-width="3.2" stroke-linejoin="round" />
+          <path d="M18 24 L22 28 L30 19" stroke="${check}" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    }
+
+    function initShields() {
+      const bg = document.getElementById("shield-bg-layer");
+      const bgShields = [
+        { top: "7%", left: "5%", size: 78, fill: "#38bdf8", stroke: "#e0f2fe", check: "#0f172a", dur: "14s", delay: "0s" },
+        { top: "14%", left: "86%", size: 92, fill: "#facc15", stroke: "#fef9c3", check: "#0f172a", dur: "16s", delay: "-3s" },
+        { top: "48%", left: "3%", size: 68, fill: "#4ade80", stroke: "#dcfce7", check: "#0f172a", dur: "13s", delay: "-5s" },
+        { top: "68%", left: "89%", size: 84, fill: "#f472b6", stroke: "#fce7f3", check: "#0f172a", dur: "15s", delay: "-7s" },
+        { top: "82%", left: "12%", size: 74, fill: "#c084fc", stroke: "#f3e8ff", check: "#0f172a", dur: "17s", delay: "-2s" },
+        { top: "30%", left: "92%", size: 60, fill: "#38bdf8", stroke: "#ffffff", check: "#0f172a", dur: "12s", delay: "-4s" }
+      ];
+
+      bg.innerHTML = bgShields.map(s => `
+        <div class="floating-shield" style="top:${s.top}; left:${s.left}; --dur:${s.dur}; --delay:${s.delay};">
+          ${buildShieldSvg(s.size, s.fill, s.stroke, s.check)}
+        </div>
+      `).join("");
+
+      document.getElementById("top-bar-shield").innerHTML = buildShieldSvg(34, "#38bdf8", "#ffffff", "#0f172a");
+      document.getElementById("lobby-shield-badge").innerHTML = buildShieldSvg(54, "#facc15", "#ffffff", "#0f172a");
+      document.getElementById("question-shield-badge").innerHTML = buildShieldSvg(46, "#0284c7", "#e0f2fe", "#ffffff");
+      document.getElementById("reveal-shield-badge").innerHTML = buildShieldSvg(46, "#facc15", "#ffffff", "#0f172a");
+      document.getElementById("podium-shield-badge").innerHTML = buildShieldSvg(64, "#facc15", "#ffffff", "#0f172a");
+
+      document.querySelectorAll(".mini-card-shield").forEach((el, i) => {
+        const cols = ["#38bdf8", "#facc15", "#4ade80", "#f472b6"];
+        el.innerHTML = buildShieldSvg(28, cols[i % cols.length], "#ffffff", "#0f172a");
+      });
+    }
+
+    /* =====================================================================
+       4. SONIDOS SUAVES CON WEB AUDIO API
+    ===================================================================== */
+    function toggleSound() {
+      soundOn = !soundOn;
+      const btn = document.getElementById("btn-sound");
+      btn.setAttribute("aria-pressed", String(soundOn));
+      btn.textContent = soundOn ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
+      if (soundOn) playNote(523.25, 0.12, "triangle");
+    }
+
+    function playNote(freq, dur = 0.15, type = "sine", delay = 0) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.1, audioCtx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + dur + 0.02);
+      } catch (e) {
+        // Sin fallo si el navegador bloquea audio
+      }
+    }
+
+    function playWinSound() {
+      playNote(523.25, 0.14, "triangle", 0);
+      playNote(659.25, 0.14, "triangle", 0.11);
+      playNote(783.99, 0.24, "triangle", 0.22);
+    }
+
+    function playOopsSound() {
+      playNote(250, 0.18, "sawtooth", 0);
+      playNote(190, 0.24, "sawtooth", 0.14);
+    }
+
+    function playChampionSound() {
+      playNote(523.25, 0.14, "triangle", 0);
+      playNote(659.25, 0.14, "triangle", 0.14);
+      playNote(783.99, 0.14, "triangle", 0.28);
+      playNote(1046.5, 0.36, "triangle", 0.42);
+    }
+
+    /* =====================================================================
+       5. JUGADORES / EQUIPOS Y TIEMPO
+    ===================================================================== */
+    function setTimerSeconds(secs, btn) {
+      timerSeconds = secs;
+      document.querySelectorAll(".time-btn").forEach(b => {
+        b.className = "time-btn rounded-xl border-2 border-white/30 bg-white/10 text-white px-3.5 py-1.5 font-kahoot text-sm font-bold hover:bg-white/20 cursor-pointer";
+      });
+      btn.className = "time-btn rounded-xl border-2 border-amber-300 bg-amber-400 text-slate-950 px-3.5 py-1.5 font-kahoot text-sm font-bold cursor-pointer";
+      playNote(600, 0.09, "sine");
+    }
+
+    function addPlayer() {
+      const input = document.getElementById("new-player-input");
+      const name = input.value.trim();
+      if (!name) return;
+
+      const newP = {
+        id: "u_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+        name,
+        emoji: EMOJIS[players.length % EMOJIS.length],
+        score: 0,
+        streak: 0
+      };
+      players.push(newP);
+      activePlayerId = newP.id;
+      input.value = "";
+      renderPlayers();
+      playNote(660, 0.12, "triangle");
+    }
+
+    function removePlayer(id) {
+      if (players.length <= 1) return;
+      players = players.filter(p => p.id !== id);
+      if (!players.some(p => p.id === activePlayerId)) {
+        activePlayerId = players[0].id;
+      }
+      renderPlayers();
+    }
+
+    function resetPlayers() {
+      players = [
+        { id: "p1", name: "Jugador 1", emoji: "🦸‍♂️", score: 0, streak: 0 },
+        { id: "p2", name: "Equipo Escudo", emoji: "🦊", score: 0, streak: 0 }
+      ];
+      activePlayerId = "p1";
+      renderPlayers();
+    }
+
+    function selectActivePlayer(id) {
+      activePlayerId = id;
+      renderPlayers();
+    }
+
+    function renderPlayers() {
+      document.getElementById("player-count").textContent = String(players.length);
+      const chips = document.getElementById("player-chips");
+      const sel = document.getElementById("turn-select");
+
+      chips.innerHTML = players.map(p => {
+        const active = p.id === activePlayerId;
+        return `
+          <div class="inline-flex items-center gap-2 rounded-2xl border-2 ${active ? "border-amber-300 bg-amber-400/25" : "border-white/20 bg-white/10"} px-3.5 py-1.5 text-sm font-bold text-white">
+            <button type="button" onclick="selectActivePlayer('${p.id}')" class="flex items-center gap-1.5 cursor-pointer">
+              <span>${p.emoji}</span>
+              <span>${escapeText(p.name)}</span>
+              ${active ? '<span class="text-amber-300 text-xs">★ Listo</span>' : ""}
+            </button>
+            ${players.length > 1 ? `<button type="button" onclick="removePlayer('${p.id}')" class="ml-1 text-rose-300 hover:text-rose-100 font-black cursor-pointer" title="Quitar">✕</button>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      sel.innerHTML = players.map(p => `
+        <option value="${p.id}" ${p.id === activePlayerId ? "selected" : ""}>
+          ${p.emoji} ${escapeText(p.name)} (${p.score} pts)
+        </option>
+      `).join("");
+    }
+
+    function currentPlayer() {
+      return players.find(p => p.id === activePlayerId) || players[0];
+    }
+
+    /* =====================================================================
+       6. DINÁMICA DE PREGUNTAS Y PUNTUACIÓN
+    ===================================================================== */
+    function showView(viewId) {
+      ["screen-lobby", "screen-question", "screen-reveal", "screen-podium"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToLobby() {
+      clearInterval(timerId);
+      document.getElementById("hud-q-badge").classList.add("hidden");
+      document.getElementById("hud-pts-badge").classList.add("hidden");
+      renderPlayers();
+      showView("screen-lobby");
+    }
+
+    function startQuiz() {
+      players.forEach(p => {
+        p.score = 0;
+        p.streak = 0;
+      });
+      renderPlayers();
+      currentIndex = 0;
+
+      document.getElementById("hud-q-badge").classList.remove("hidden");
+      document.getElementById("hud-pts-badge").classList.remove("hidden");
+      syncHud();
+
+      showView("screen-question");
+      loadQuestion(0);
+      playNote(587.33, 0.14, "triangle");
+    }
+
+    function syncHud() {
+      document.getElementById("hud-q-current").textContent = String(currentIndex + 1);
+      document.getElementById("hud-pts-val").textContent = String(currentPlayer().score);
+    }
+
+    function shapeIcon(shape, darkText = false) {
+      const fill = darkText ? "#1e1b4b" : "#ffffff";
+      if (shape === "triangle") {
+        return `<svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,3 22,20 2,20" fill="${fill}" /></svg>`;
+      }
+      if (shape === "diamond") {
+        return `<svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,12 12,22 2,12" fill="${fill}" /></svg>`;
+      }
+      if (shape === "circle") {
+        return `<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="${fill}" /></svg>`;
+      }
+      return `<svg width="24" height="24" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="${fill}" /></svg>`;
+    }
+
+    function loadQuestion(idx) {
+      clearInterval(timerId);
+      hasAnswered = false;
+      const item = QUESTIONS[idx];
+      const p = currentPlayer();
+
+      document.getElementById("hud-q-current").textContent = String(idx + 1);
+      document.getElementById("q-category-pill").textContent = "🛡️ " + item.category;
+      document.getElementById("q-player-pill").textContent = `🎮 Turno: ${p.emoji} ${p.name}`;
+      document.getElementById("q-streak-pill").textContent = `🔥 Racha: ${p.streak}`;
+      document.getElementById("q-title").textContent = item.question;
+
+      const grid = document.getElementById("q-options-grid");
+      grid.innerHTML = item.options.map((text, i) => {
+        const theme = BUTTON_THEMES[i];
+        const isYellow = theme.shape === "circle";
+        return `
+          <button
+            type="button"
+            data-choice="${i}"
+            onclick="pickChoice(${i})"
+            class="kahoot-btn ${theme.cls}"
+          >
+            <span class="kahoot-shape-box">${shapeIcon(theme.shape, isYellow)}</span>
+            <span class="flex-1">${escapeText(text)}</span>
+          </button>
+        `;
+      }).join("");
+
+      const totalMs = timerSeconds * 1000;
+      startTimeMs = performance.now();
+      remainingSec = timerSeconds;
+      paintTimer(1);
+
+      timerId = setInterval(() => {
+        const elapsed = performance.now() - startTimeMs;
+        const left = Math.max(0, totalMs - elapsed);
+        const ratio = left / totalMs;
+        remainingSec = Math.ceil(left / 1000);
+        paintTimer(ratio);
+
+        if (left <= 0) {
+          clearInterval(timerId);
+          if (!hasAnswered) pickChoice(-1);
+        }
+      }, 60);
+    }
+
+    function paintTimer(ratio) {
+      const circ = 2 * Math.PI * 25;
+      const ring = document.getElementById("timer-ring");
+      const bar = document.getElementById("timer-bar");
+      const label = document.getElementById("timer-sec-label");
+
+      ring.style.strokeDashoffset = String(circ * (1 - ratio));
+      bar.style.width = `${Math.max(0, ratio * 100)}%`;
+      label.textContent = String(Math.max(0, remainingSec));
+
+      let col = "#22c55e";
+      if (ratio <= 0.25) col = "#ef4444";
+      else if (ratio <= 0.5) col = "#eab308";
+
+      ring.style.stroke = col;
+      bar.style.backgroundColor = col;
+    }
+
+    function pickChoice(choiceIdx) {
+      if (hasAnswered) return;
+      hasAnswered = true;
+      clearInterval(timerId);
+
+      const item = QUESTIONS[currentIndex];
+      const ok = choiceIdx === item.correctIndex;
+      const responder = currentPlayer();
+
+      document.querySelectorAll(".kahoot-btn").forEach(btn => {
+        btn.disabled = true;
+        const idx = Number(btn.getAttribute("data-choice"));
+        if (idx === item.correctIndex) {
+          btn.classList.add("btn-winner-highlight");
+        } else {
+          btn.classList.add("btn-dimmed");
+        }
+      });
+
+      let earned = 0;
+      let speedPts = 0;
+      let streakPts = 0;
+
+      if (ok) {
+        const elapsedSec = Math.min(timerSeconds, (performance.now() - startTimeMs) / 1000);
+        const speedRatio = Math.max(0, 1 - elapsedSec / timerSeconds);
+        speedPts = Math.round(400 * speedRatio);
+        responder.streak += 1;
+        streakPts = responder.streak > 1 ? Math.min(300, (responder.streak - 1) * 75) : 0;
+        earned = 600 + speedPts + streakPts;
+        responder.score += earned;
+        playWinSound();
+      } else {
+        responder.streak = 0;
+        playOopsSound();
+      }
+
+      if (players.length > 1) {
+        const pos = players.findIndex(p => p.id === responder.id);
+        activePlayerId = players[(pos + 1) % players.length].id;
+      }
+
+      syncHud();
+
+      setTimeout(() => {
+        showReveal(item, ok, choiceIdx, responder, earned, speedPts, streakPts);
+      }, 520);
+    }
+
+    function showReveal(item, ok, choiceIdx, responder, earned, speedPts, streakPts) {
+      const card = document.getElementById("reveal-card");
+      const tag = document.getElementById("reveal-tag");
+      const ansText = document.getElementById("reveal-answer-text");
+      const tipText = document.getElementById("reveal-tip-text");
+      const ptsEl = document.getElementById("reveal-pts");
+      const subEl = document.getElementById("reveal-bonus-sub");
+
+      if (ok) {
+        card.className = "relative rounded-[2rem] border-4 border-emerald-300 bg-gradient-to-r from-emerald-600/90 to-teal-600/90 p-6 sm:p-7 shadow-2xl backdrop-blur-md";
+        tag.textContent = `✅ ¡ACIERTO DE ${responder.emoji} ${responder.name.toUpperCase()}!`;
+        ptsEl.textContent = `+${earned}`;
+        subEl.textContent = `Rapidez: +${speedPts} • Racha (${responder.streak}): +${streakPts}`;
+      } else if (choiceIdx === -1) {
+        card.className = "relative rounded-[2rem] border-4 border-amber-300 bg-gradient-to-r from-amber-600/90 to-orange-600/90 p-6 sm:p-7 shadow-2xl backdrop-blur-md";
+        tag.textContent = `⏰ ¡TIEMPO AGOTADO PARA ${responder.emoji} ${responder.name.toUpperCase()}!`;
+        ptsEl.textContent = "+0";
+        subEl.textContent = "Racha en 0";
+      } else {
+        card.className = "relative rounded-[2rem] border-4 border-rose-300 bg-gradient-to-r from-rose-600/90 to-red-700/90 p-6 sm:p-7 shadow-2xl backdrop-blur-md";
+        tag.textContent = `💡 ¡CASI! INTENTO DE ${responder.emoji} ${responder.name.toUpperCase()}`;
+        ptsEl.textContent = "+0";
+        subEl.textContent = "¡Seguimos sumando escudos!";
+      }
+
+      const colorLabel = BUTTON_THEMES[item.correctIndex].colorName;
+      ansText.textContent = `Respuesta correcta (${colorLabel}): ${item.options[item.correctIndex]}`;
+      tipText.textContent = item.tip;
+
+      renderScoreboard("live-scoreboard");
+
+      const nextBtn = document.getElementById("btn-next");
+      nextBtn.textContent = currentIndex === QUESTIONS.length - 1
+        ? "🏆 Ver Podio"
+        : "Siguiente ➡️";
+
+      showView("screen-reveal");
+    }
+
+    function renderScoreboard(targetId) {
+      const sorted = [...players].sort((a, b) => b.score - a.score);
+      const medals = ["🥇", "🥈", "🥉"];
+      document.getElementById(targetId).innerHTML = sorted.map((p, i) => {
+        const badge = medals[i] || `#${i + 1}`;
+        const leader = i === 0 && p.score > 0;
+        return `
+          <div class="flex items-center justify-between gap-3 rounded-2xl border-2 ${leader ? "border-amber-300 bg-amber-400/20" : "border-white/15 bg-white/10"} px-4 py-3">
+            <div class="flex items-center gap-3">
+              <span class="font-kahoot text-xl w-8 text-center">${badge}</span>
+              <span class="text-2xl anim-float-y">${p.emoji}</span>
+              <div>
+                <div class="font-kahoot text-lg font-bold text-white">${escapeText(p.name)}</div>
+                <div class="text-xs font-extrabold text-sky-200">🔥 Racha: ${p.streak}</div>
+              </div>
+            </div>
+            <div class="font-kahoot text-xl sm:text-2xl font-bold text-amber-300">
+              ${p.score.toLocaleString("es-ES")} pts
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function nextStep() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex += 1;
+        loadQuestion(currentIndex);
+        showView("screen-question");
+        playNote(620, 0.1, "sine");
+      } else {
+        showPodium();
+      }
+    }
+
+    /* =====================================================================
+       7. PODIO FINAL Y CONFETI
+    ===================================================================== */
+    function showPodium() {
+      const sorted = [...players].sort((a, b) => b.score - a.score);
+      const p1 = sorted[0];
+      const p2 = sorted[1] || null;
+      const p3 = sorted[2] || null;
+
+      let cols = "";
+
+      if (p2) {
+        cols += `
+          <div class="podium-step-2 rounded-3xl border-4 border-slate-300 bg-gradient-to-b from-slate-600/85 to-slate-800/95 p-5 text-center shadow-xl">
+            <div class="text-4xl mb-1 anim-float-y">${p2.emoji}</div>
+            <div class="font-kahoot text-2xl text-slate-200">🥈 2.º Lugar</div>
+            <div class="font-kahoot text-xl font-bold text-white mt-1">${escapeText(p2.name)}</div>
+            <div class="font-kahoot text-2xl font-bold text-amber-300 mt-2">${p2.score.toLocaleString("es-ES")} pts</div>
+          </div>
+        `;
+      } else {
+        cols += `<div class="hidden md:block"></div>`;
+      }
+
+      cols += `
+        <div class="podium-step-1 rounded-3xl border-4 border-amber-300 bg-gradient-to-b from-amber-300 to-amber-500 p-7 text-center text-slate-950 shadow-2xl md:-translate-y-4">
+          <div class="text-5xl mb-1 anim-shield-guardian">${p1.emoji}</div>
+          <div class="font-kahoot text-3xl font-bold">👑 1.er Lugar</div>
+          <div class="font-kahoot text-2xl font-bold mt-1">${escapeText(p1.name)}</div>
+          <div class="font-kahoot text-3xl font-bold mt-2">${p1.score.toLocaleString("es-ES")} pts</div>
+        </div>
+      `;
+
+      if (p3) {
+        cols += `
+          <div class="podium-step-3 rounded-3xl border-4 border-amber-700 bg-gradient-to-b from-amber-800/85 to-stone-900/95 p-5 text-center shadow-xl">
+            <div class="text-4xl mb-1 anim-float-y">${p3.emoji}</div>
+            <div class="font-kahoot text-2xl text-amber-200">🥉 3.er Lugar</div>
+            <div class="font-kahoot text-xl font-bold text-white mt-1">${escapeText(p3.name)}</div>
+            <div class="font-kahoot text-2xl font-bold text-amber-300 mt-2">${p3.score.toLocaleString("es-ES")} pts</div>
+          </div>
+        `;
+      } else {
+        cols += `<div class="hidden md:block"></div>`;
+      }
+
+      document.getElementById("podium-columns").innerHTML = cols;
+      renderScoreboard("final-list");
+      showView("screen-podium");
+      playChampionSound();
+      burstConfetti();
+    }
+
+    function burstConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#facc15", "#38bdf8", "#4ade80", "#f472b6", "#fb923c", "#c084fc"];
+      const flakes = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3.4 + 2.2,
+        vx: (Math.random() - 0.5) * 2.4,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 8
+      }));
+
+      let frame = 0;
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        flakes.forEach(f => {
+          f.x += f.vx;
+          f.y += f.vy;
+          f.rot += f.vrot;
+          ctx.save();
+          ctx.translate(f.x, f.y);
+          ctx.rotate((f.rot * Math.PI) / 180);
+          ctx.fillStyle = f.color;
+          ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 190) {
+          requestAnimationFrame(loop);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      loop();
+    }
+
+    function escapeText(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    window.addEventListener("resize", () => {
+      const canvas = document.getElementById("confetti-canvas");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    /* Arranque inicial */
+    initShields();
+    renderPlayers();
+  </script>
+</body>
+</html>
